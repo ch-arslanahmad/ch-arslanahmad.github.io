@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Powered Code Review Tool — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@1,400;1,700&family=JetBrains+Mono&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="src/style.css" />
+  <link rel="stylesheet" href="src/css/components.css" />
+  <style>
+    .detail-page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .detail-page .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-bottom: var(--space-lg);
+      transition: color var(--transition-normal);
+    }
+
+    .detail-page .back-link:hover {
+      color: var(--accent);
+    }
+
+    .detail-page .status-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid #4ade80;
+      color: #4ade80;
+      clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+      margin-bottom: var(--space-md);
+    }
+
+    .detail-content h1 {
+      font-family: var(--font-italic);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--text);
+      margin: 0 0 var(--space-md);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .detail-content h2 {
+      font-family: var(--font-italic);
+      font-size: 1.4rem;
+      color: var(--text-muted-light);
+      font-weight: 400;
+      font-style: italic;
+      margin: var(--space-lg) 0 var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-content h3 {
+      font-family: var(--font-italic);
+      font-size: 1.1rem;
+      color: var(--text-muted-light);
+      font-weight: 400;
+      font-style: italic;
+      margin: var(--space-md) 0 var(--space-sm);
+    }
+
+    .detail-content p {
+      font-size: var(--text-base);
+      color: var(--text-muted-light);
+      line-height: 1.7;
+      margin-bottom: var(--space-md);
+    }
+
+    .detail-content ul,
+    .detail-content ol {
+      color: var(--text-muted-light);
+      line-height: 1.7;
+      margin: var(--space-sm) 0 var(--space-md);
+      padding-left: var(--space-lg);
+    }
+
+    .detail-content li {
+      margin-bottom: var(--space-xs);
+    }
+
+    .detail-content strong {
+      color: var(--text);
+    }
+
+    .detail-content code {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      background: var(--bg-surface);
+      padding: 0.15em 0.4em;
+      border-radius: 3px;
+      color: var(--accent);
+    }
+
+    .detail-content pre {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: var(--space-md);
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    }
+
+    .detail-content pre code {
+      background: none;
+      padding: 0;
+      border-radius: 0;
+      color: var(--text-muted-light);
+    }
+
+    .detail-content blockquote {
+      border-left: 3px solid var(--accent);
+      margin: var(--space-md) 0;
+      padding: var(--space-sm) var(--space-md);
+      background: rgba(0, 217, 255, 0.03);
+      font-family: var(--font-italic);
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .detail-content blockquote p {
+      margin-bottom: 0;
+    }
+
+    .detail-content img {
+      max-width: 100%;
+      border: 1px solid var(--border);
+      margin: var(--space-md) 0;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    }
+
+    .detail-content hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: var(--space-lg) 0;
+    }
+
+    @media (max-width: 768px) {
+      .detail-page {
+        padding: var(--space-md);
+      }
+    }
+  </style>
+</head>
+
+<body class="grainy">
+  <main>
+    <div class="detail-page">
+      <a class="back-link" href="index.html">
+        <i class="fas fa-arrow-left"></i> back
+      </a>
+
+      <span class="status-tag">in progress</span>
+
+      <div class="detail-content">
+        <h1>AI-Powered Code Review Tool</h1>
+
+        <h2>Overview</h2>
+        <p>An AI-powered code review tool that integrates with popular version control systems to provide real-time feedback on code quality, security vulnerabilities, and adherence to coding standards.</p>
+
+        <h2>Why This Idea</h2>
+        <p>Code review is essential but time-consuming. Reviewers miss things — especially security holes and inconsistent patterns across large PRs. An AI assistant that runs alongside the reviewer can catch the obvious stuff so humans focus on architecture and design.</p>
+
+        <blockquote>
+          <p>"A computer can check your syntax. A human checks your thinking."</p>
+        </blockquote>
+
+        <h2>Proposed Architecture</h2>
+        <pre><code>+-------------------+       +------------------+
+|  Git Webhook      | ----> |  Review Engine   |
+|  (GitHub/GitLab)  |       |  (Python/FastAPI) |
++-------------------+       +------------------+
+                                  |
+                         +-------------------+
+                         |  Analyzer Modules |
+                         |  - Security       |
+                         |  - Style          |
+                         |  - Complexity     |
+                         +-------------------+
+                                  |
+                         +-------------------+
+                         |  PR Comment API   |
+                         +-------------------+</code></pre>
+
+        <h2>Key Features</h2>
+        <ul>
+          <li><strong>Automated security scanning</strong> — detect hardcoded secrets, SQL injection, unsafe deserialization</li>
+          <li><strong>Style enforcement</strong> — customizable rules per language</li>
+          <li><strong>Complexity analysis</strong> — flag functions that are too long or deeply nested</li>
+          <li><strong>Learning mode</strong> — adapts to the project's existing patterns</li>
+        </ul>
+
+        <h2>Sample Code Flow</h2>
+        <pre><code class="language-python">async def review_pull_request(diff: str, repo_config: Config) -> List[Comment]:
+    comments = []
+    for file in parse_diff(diff):
+        for finding in security_scan(file):
+            comments.append(Comment(
+                path=file.path,
+                line=finding.line,
+                body=f"Security: {finding.message}"
+            ))
+        for finding in style_check(file, repo_config.style):
+            comments.append(...)
+    return comments</code></pre>
+
+        <h2>Tech Stack</h2>
+        <table>
+          <tr>
+            <th>Component</th>
+            <th>Tech</th>
+          </tr>
+          <tr>
+            <td>Backend</td>
+            <td>Python / FastAPI</td>
+          </tr>
+          <tr>
+            <td>Database</td>
+            <td>PostgreSQL</td>
+          </tr>
+          <tr>
+            <td>Queue</td>
+            <td>Redis</td>
+          </tr>
+          <tr>
+            <td>Integration</td>
+            <td>GitHub / GitLab API</td>
+          </tr>
+        </table>
+
+        <hr>
+
+        <h2>Status</h2>
+        <p>Currently in early exploration. Looking into existing open-source tools to understand what's already solved before building from scratch.</p>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>

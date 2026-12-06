@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chips — Float Tips</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #12121a;
+      --bg-surface: #1a1a2e;
+      --border: #2a2a3e;
+      --text: #f0f0f5;
+      --text-muted: #8888a0;
+      --text-muted-light: #c9c9d1;
+      --accent: #00d9ff;
+      --font: "Inter", sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 2rem;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      padding: var(--space-lg);
+    }
+    h2 {
+      font-size: 1.3rem;
+      margin-top: var(--space-lg);
+      margin-bottom: var(--space-sm);
+      color: var(--text-muted-light);
+    }
+    h2 small { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; }
+
+    /* ---- chips ---- */
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+      transition: all 0.2s ease;
+      cursor: default;
+      position: relative;
+    }
+    .chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ---- floating tip ---- */
+    #floating-tip {
+      position: fixed;
+      background: var(--bg-surface);
+      border: 1px solid var(--accent);
+      z-index: 9999;
+      clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+      transition: opacity 0.12s ease;
+      pointer-events: none;
+    }
+    /* arrow */
+    #floating-tip::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+    }
+    #floating-tip[data-arrow="down"]::after {
+      top: 100%;
+      border-top-color: var(--accent);
+    }
+    #floating-tip[data-arrow="up"]::after {
+      bottom: 100%;
+      border-bottom-color: var(--accent);
+    }
+
+    /* text tip — proof card layout */
+    #floating-tip.tip-text {
+      padding: 0.6rem 0.9rem;
+      font-family: var(--font);
+      font-size: 0.8rem;
+      color: var(--text-muted-light);
+      line-height: 1.5;
+    }
+    #floating-tip.tip-text .proof-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    #floating-tip.tip-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    #floating-tip.tip-text a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    /* image tip */
+    #floating-tip.tip-img {
+      padding: 4px;
+    }
+    #floating-tip.tip-img img {
+      display: block;
+      max-width: 320px;
+      max-height: 240px;
+    }
+    /* video tip */
+    #floating-tip.tip-video {
+      padding: 4px;
+    }
+    #floating-tip.tip-video video {
+      display: block;
+      max-width: 400px;
+      max-height: 300px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================ -->
+  <!-- TEXT CHIPS — proof card with link            -->
+  <!-- ============================================ -->
+  <h2>Text <small>hover → proof card with link</small></h2>
+  <div class="chip-list" id="list-text">
+    <span class="chip" data-type="text" data-proof='{"title":"YOLO RescueSim","desc":"ROS 2 + YOLOv8 human detection in Gazebo. Autonomous rescue robot simulation.","url":"https://github.com/ch-arslanahmad/YOLO-RescueSim"}'>YOLO</span>
+    <span class="chip" data-type="text" data-proof='{"title":"Kanban Board","desc":"Drag & drop kanban with vanilla JS. Learning project that became a real tool.","url":"https://github.com/ch-arslanahmad/kanban-board"}'>Kanban</span>
+    <span class="chip" data-type="text" data-proof='{"title":"School Management","desc":"Console Java app with SQLite and PDF reports. Full CRUD for students, teachers.","url":"https://github.com/ch-arslanahmad/school_management_system_java"}'>SMS</span>
+    <span class="chip" data-type="text" data-proof='{"title":"Portfolio","desc":"This site. Vanilla HTML/CSS/JS, markdown articles, no frameworks.","url":"https://github.com/ch-arslanahmad/ch-arslanahmad.github.io"}'>Portfolio</span>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- IMAGE CHIPS                                  -->
+  <!-- ============================================ -->
+  <h2 style="margin-top:2.5rem">Images <small>hover → floating image</small></h2>
+  <div class="chip-list" id="list-img">
+    <span class="chip" data-type="image" data-img="https://github.com/user-attachments/assets/44f22963-bd08-4449-8801-f7fd118d7409">YOLO</span>
+    <span class="chip" data-type="image" data-img="">No Image</span>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- VIDEO CHIPS                                  -->
+  <!-- ============================================ -->
+  <h2 style="margin-top:2.5rem">Video <small>hover → floats a video, plays silently with no controls</small></h2>
+  <div class="chip-list" id="list-video">
+    <span class="chip" data-type="video" data-video="https://github.com/user-attachments/assets/1230fedb-1e2f-4fce-b5f2-5ae37d10b395">Gazebo</span>
+    <span class="chip" data-type="video" data-video="">Git</span>
+    <span class="chip" data-type="video" data-video="">VS Code</span>
+  </div>
+
+  <script>
+    // =============================================
+    // SINGLE FLOATING TIP — for text & image chips
+    // =============================================
+    const tip = document.createElement('div');
+    tip.id = 'floating-tip';
+    tip.style.display = 'none';
+    document.body.appendChild(tip);
+
+    const MARGIN = 10;
+    const DELAY = 400;
+    let hideTimer = null;
+
+    function pos(anchor) {
+      const r = anchor.getBoundingClientRect();
+      const vw = window.innerWidth, vh = window.innerHeight;
+
+      tip.style.display = 'block';
+      tip.style.visibility = 'hidden';
+      tip.style.opacity = '0';
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      tip.style.visibility = '';
+      tip.style.opacity = '';
+      tip.style.display = 'none';
+
+      const above = r.top - MARGIN - th > 0;
+      const below = r.bottom + MARGIN + th < vh;
+
+      let left, top;
+      if (above || !below) {
+        top = r.top - MARGIN;
+        left = r.left + r.width / 2;
+        tip.style.transform = 'translate(-50%, -100%)';
+        tip.dataset.arrow = 'down';
+      } else {
+        top = r.bottom + MARGIN;
+        left = r.left + r.width / 2;
+        tip.style.transform = 'translate(-50%, 0%)';
+        tip.dataset.arrow = 'up';
+      }
+      const hw = tw / 2;
+      if (left - hw < 10) left = 10 + hw;
+      if (left + hw > vw - 10) left = vw - 10 - hw;
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+    }
+
+    function show(chip) {
+      const type = chip.dataset.type;
+      tip.className = '';
+
+      if (type === 'text') {
+        tip.classList.add('tip-text');
+        let proof = { title: chip.textContent, desc: '', url: '#' };
+        try { proof = JSON.parse(chip.dataset.proof); } catch {}
+        tip.innerHTML = `
+          <div class="proof-label">proof ↴</div>
+          <strong>${proof.title}</strong><br>
+          ${proof.desc}<br>
+          <a href="${proof.url}" target="_blank" rel="noopener">view repo →</a>
+        `;
+      } else if (type === 'image') {
+        tip.classList.add('tip-img');
+        tip.innerHTML = chip.dataset.img
+          ? `<img src="${chip.dataset.img}" alt="${chip.textContent}" onerror="this.outerHTML='<span style=\\'color:var(--text-muted);padding:0.5rem;\\'>Broken image</span>'" />`
+          : '<span style="color:var(--text-muted);padding:0.5rem;">No image yet</span>';
+      } else if (type === 'video') {
+        tip.classList.add('tip-video');
+        if (chip.dataset.video) {
+          tip.innerHTML = `
+            <video autoplay muted loop playsinline preload="auto">
+              <source src="${chip.dataset.video}" type="video/mp4" />
+            </video>`;
+        } else {
+          tip.innerHTML = '<span style="color:var(--text-muted);padding:0.5rem;">No video yet</span>';
+        }
+      } else {
+        return;
+      }
+
+      pos(chip);
+      tip.style.display = 'block';
+      tip.style.opacity = '1';
+    }
+
+    function hide() {
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+      tip.style.display = 'none';
+      tip.style.opacity = '0';
+      const v = tip.querySelector('video');
+      if (v) { v.pause(); v.src = ''; v.load(); }
+    }
+
+    function schedule() {
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(hide, DELAY);
+    }
+
+    document.querySelectorAll('.chip-list').forEach(list => {
+      list.addEventListener('mouseover', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+        show(chip);
+      });
+      list.addEventListener('mouseout', (e) => {
+        if (e.target.closest('.chip')) schedule();
+      });
+    });
+  </script>
+
+</body>
+</html>
